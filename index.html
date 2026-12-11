@@ -48,6 +48,13 @@
         <output id="emi" class="out__num" for="amount rate years">₹0</output>
       </div>
 
+      <div class="presets" role="group" aria-label="Loan presets">
+        <button type="button" class="chip" data-a="5000000" data-r="8.5" data-y="20">Home loan</button>
+        <button type="button" class="chip" data-a="800000" data-r="9.5" data-y="5">Car loan</button>
+        <button type="button" class="chip" data-a="300000" data-r="12.5" data-y="3">Personal loan</button>
+        <button type="button" class="chip" data-a="1000000" data-r="9" data-y="10">Education loan</button>
+      </div>
+
       <div class="field">
         <label for="amount">Loan amount</label>
         <div class="input"><span>₹</span><input id="amount" type="number" inputmode="numeric" min="100000" max="10000000" step="10000" value="2500000"></div>
@@ -65,6 +72,12 @@
         <div class="input"><input id="years" type="number" inputmode="numeric" min="1" max="30" step="1" value="15"><span>years</span></div>
         <input id="years-r" type="range" min="1" max="30" step="1" value="15" aria-label="Tenure slider">
         <small class="err" id="years-e"></small>
+      </div>
+      <div class="field">
+        <label for="extra">Extra payment each month <span class="opt">(optional)</span></label>
+        <div class="input"><span>₹</span><input id="extra" type="number" inputmode="numeric" min="0" max="100000" step="500" value="0"></div>
+        <input id="extra-r" type="range" min="0" max="100000" step="500" value="0" aria-label="Extra monthly payment slider">
+        <small class="err" id="extra-e"></small>
       </div>
     </form>
   </section>
@@ -86,9 +99,16 @@
           <div><dt><i class="sw sw--int"></i>Total interest</dt><dd id="s-int">₹0</dd></div>
           <div class="sum__total"><dt>Total payment</dt><dd id="s-tot">₹0</dd></div>
         </dl>
+        <p class="save" id="save" hidden></p>
       </div>
       <div>
         <h2>Year-by-year schedule</h2>
+        <div class="tools">
+          <button type="button" class="btn" id="csv">Download CSV</button>
+          <button type="button" class="btn" id="share">Copy link</button>
+          <button type="button" class="btn" id="print">Print</button>
+          <span class="toast" id="toast" role="status" aria-live="polite"></span>
+        </div>
         <div class="tablewrap" tabindex="0" role="region" aria-label="Repayment schedule, scrolls horizontally">
           <table>
             <thead><tr><th scope="col">Year</th><th scope="col">Principal paid</th><th scope="col">Interest paid</th><th scope="col">Balance</th></tr></thead>

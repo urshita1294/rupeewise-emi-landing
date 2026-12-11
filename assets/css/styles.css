@@ -88,3 +88,19 @@ details p{color:var(--muted)}
 
 @media(max-width:860px){.hero,.split{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.top__nav{display:none}.theme{margin-left:auto}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* Presets, tools, savings */
+.presets{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.3rem}
+.chip,.btn{font:600 .88rem var(--body);color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:99px;padding:.45rem .95rem;cursor:pointer;transition:border-color .15s,background .15s}
+.chip:hover,.btn:hover{border-color:var(--teal)}
+.chip.on{background:var(--teal);border-color:var(--teal);color:var(--teal-ink)}
+.opt{color:var(--muted);font-weight:400}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin:-.2rem 0 1rem}
+.toast{color:var(--teal);font-weight:600;font-size:.88rem}
+.save{margin:1.2rem 0 0;padding:.9rem 1rem;border-left:4px solid var(--gold);background:var(--card);border-radius:0 var(--r) var(--r) 0;font-weight:500}
+@media print{
+  .top,.presets,.tools,.hero__copy,#how,#faq,.foot,input[type=range],.theme{display:none!important}
+  body{background:#fff;color:#000}
+  .hero{display:block;padding:0}.calc{box-shadow:none;border-color:#999}
+  .band{background:none}.tablewrap{max-height:none;overflow:visible}
+}
