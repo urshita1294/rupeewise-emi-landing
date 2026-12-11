@@ -3,15 +3,127 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Rupeewise: Plan your loan in seconds</title>
-  <meta name="description" content="Rupeewise is a fictional EMI planner. Calculate your monthly loan payment instantly.">
+  <title>Rupeewise: know your EMI before you apply</title>
+  <meta name="description" content="Rupeewise is a fictional loan planner. Move three sliders and see your monthly EMI, total interest and year-by-year repayment instantly.">
+  <meta property="og:title" content="Rupeewise: know your EMI before you apply">
+  <meta property="og:description" content="See your monthly EMI, total interest and repayment schedule in seconds.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230E7C7B'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='white' font-family='sans-serif'%3E%E2%82%B9%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css">
+  <script>try{var t=localStorage.getItem('rw-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
-  <main>
-    <h1>Rupeewise</h1>
-    <p>Project scaffold. Build starts here.</p>
-  </main>
-  <script src="assets/js/app.js" defer></script>
+<a class="skip" href="#calculator">Skip to calculator</a>
+
+<header class="top">
+  <div class="wrap top__in">
+    <a class="brand" href="#" aria-label="Rupeewise home"><span class="brand__mark" aria-hidden="true">₹</span>Rupeewise</a>
+    <nav class="top__nav" aria-label="Main">
+      <a href="#breakdown">Breakdown</a><a href="#how">How it works</a><a href="#faq">FAQ</a>
+    </nav>
+    <button class="theme" id="theme" type="button" aria-label="Switch to dark mode" aria-pressed="false"><span aria-hidden="true">◐</span></button>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <div class="hero__copy">
+      <h1>Know your EMI before you apply.</h1>
+      <p>Move three sliders and see what a loan really costs each month, how much of it is interest, and when the balance reaches zero.</p>
+      <ul class="ticks">
+        <li>Works for home, car and personal loans</li>
+        <li>No sign-up and nothing is stored</li>
+        <li>Full year-by-year repayment table</li>
+      </ul>
+    </div>
+
+    <form class="calc" id="calculator" aria-labelledby="calc-title" novalidate>
+      <h2 id="calc-title" class="sr">EMI calculator</h2>
+
+      <div class="out" aria-live="polite">
+        <span class="out__label">Your monthly EMI</span>
+        <output id="emi" class="out__num" for="amount rate years">₹0</output>
+      </div>
+
+      <div class="field">
+        <label for="amount">Loan amount</label>
+        <div class="input"><span>₹</span><input id="amount" type="number" inputmode="numeric" min="100000" max="10000000" step="10000" value="2500000"></div>
+        <input id="amount-r" type="range" min="100000" max="10000000" step="10000" value="2500000" aria-label="Loan amount slider">
+        <small class="err" id="amount-e"></small>
+      </div>
+      <div class="field">
+        <label for="rate">Interest rate (per year)</label>
+        <div class="input"><input id="rate" type="number" inputmode="decimal" min="1" max="30" step="0.1" value="9"><span>%</span></div>
+        <input id="rate-r" type="range" min="1" max="30" step="0.1" value="9" aria-label="Interest rate slider">
+        <small class="err" id="rate-e"></small>
+      </div>
+      <div class="field">
+        <label for="years">Tenure</label>
+        <div class="input"><input id="years" type="number" inputmode="numeric" min="1" max="30" step="1" value="15"><span>years</span></div>
+        <input id="years-r" type="range" min="1" max="30" step="1" value="15" aria-label="Tenure slider">
+        <small class="err" id="years-e"></small>
+      </div>
+    </form>
+  </section>
+
+  <section class="band" id="breakdown">
+    <div class="wrap split">
+      <div>
+        <h2>Where your money goes</h2>
+        <div class="donut">
+          <svg viewBox="0 0 36 36" role="img" aria-labelledby="donut-t">
+            <title id="donut-t">Share of total payment that is principal versus interest</title>
+            <circle class="ring ring--int" cx="18" cy="18" r="15.9155" />
+            <circle class="ring ring--pri" id="ring" cx="18" cy="18" r="15.9155" stroke-dasharray="60 40" />
+          </svg>
+          <div class="donut__mid"><strong id="int-pct">0%</strong><span>is interest</span></div>
+        </div>
+        <dl class="sum">
+          <div><dt><i class="sw sw--pri"></i>Principal</dt><dd id="s-pri">₹0</dd></div>
+          <div><dt><i class="sw sw--int"></i>Total interest</dt><dd id="s-int">₹0</dd></div>
+          <div class="sum__total"><dt>Total payment</dt><dd id="s-tot">₹0</dd></div>
+        </dl>
+      </div>
+      <div>
+        <h2>Year-by-year schedule</h2>
+        <div class="tablewrap" tabindex="0" role="region" aria-label="Repayment schedule, scrolls horizontally">
+          <table>
+            <thead><tr><th scope="col">Year</th><th scope="col">Principal paid</th><th scope="col">Interest paid</th><th scope="col">Balance</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap how" id="how">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><h3>Set the loan</h3><p>Enter the amount, yearly interest rate and how many years you want to repay over.</p></li>
+      <li><h3>Read the result</h3><p>Your EMI updates as you type, along with the total interest you would pay the bank.</p></li>
+      <li><h3>Compare options</h3><p>Try a shorter tenure or a lower rate and watch the interest drop in the chart.</p></li>
+    </ol>
+  </section>
+
+  <section class="band" id="faq">
+    <div class="wrap faq">
+      <h2>Questions people ask</h2>
+      <details><summary>How is EMI calculated?</summary><p>EMI = P × r × (1+r)ⁿ ÷ ((1+r)ⁿ − 1), where P is the loan amount, r is the monthly interest rate (yearly rate ÷ 12 ÷ 100) and n is the number of monthly payments.</p></details>
+      <details><summary>Why is so much of my early EMI interest?</summary><p>Interest is charged on the outstanding balance. At the start the balance is highest, so interest takes a bigger share. The principal share grows every month.</p></details>
+      <details><summary>Does a shorter tenure save money?</summary><p>Yes. The EMI is higher, but you pay interest for fewer months, so total interest falls sharply. Try moving the tenure slider to see it.</p></details>
+      <details><summary>Are processing fees included?</summary><p>No. This tool shows principal and interest only. Banks may add processing fees, insurance or taxes.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Rupeewise is a fictional product built for a portfolio project. Figures are estimates, not financial advice.</p>
+  </div>
+</footer>
+<script src="assets/js/app.js" defer></script>
 </body>
 </html>
